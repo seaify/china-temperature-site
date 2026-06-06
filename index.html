@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全国城市 15 日温度</title>
+    <link rel="preconnect" href="https://api.open-meteo.com" />
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-label="城市温度概览">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <nav class="topbar" aria-label="天气工具栏">
+            <div class="brand">
+              <span class="brand-mark" aria-hidden="true">☁</span>
+              <span>城市温度</span>
+            </div>
+            <div class="unit-toggle" role="group" aria-label="温度单位">
+              <button class="unit-button active" type="button" data-unit="c">°C</button>
+              <button class="unit-button" type="button" data-unit="f">°F</button>
+            </div>
+          </nav>
+
+          <div class="hero-grid">
+            <section class="current-panel" aria-live="polite">
+              <p class="eyebrow">最近 15 天</p>
+              <h1 id="cityName">成都</h1>
+              <p class="location-line" id="locationLine">四川省 · 中国</p>
+              <div class="temperature-lockup">
+                <span class="weather-glyph" id="weatherGlyph" aria-hidden="true">☁</span>
+                <span class="current-temp" id="currentTemp">--°</span>
+              </div>
+              <div class="metrics">
+                <div>
+                  <span class="metric-label">最高</span>
+                  <strong id="maxTemp">--°</strong>
+                </div>
+                <div>
+                  <span class="metric-label">最低</span>
+                  <strong id="minTemp">--°</strong>
+                </div>
+                <div>
+                  <span class="metric-label">均温</span>
+                  <strong id="avgTemp">--°</strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="search-panel" aria-label="切换城市">
+              <form class="search-form" id="searchForm" autocomplete="off">
+                <label for="citySearch">切换城市</label>
+                <div class="search-box">
+                  <input
+                    id="citySearch"
+                    name="citySearch"
+                    type="search"
+                    placeholder="城市、区县、地名或经纬度"
+                    aria-describedby="searchHint"
+                  />
+                  <button class="icon-button" type="submit" aria-label="搜索城市">
+                    <span aria-hidden="true">⌕</span>
+                  </button>
+                </div>
+                <p id="searchHint">例如：北京、上海浦东、杭州西湖、广州天河、拉萨，或 30.57,104.07</p>
+              </form>
+              <div class="status-line" id="statusLine">正在加载成都温度...</div>
+              <div class="result-list" id="resultList" aria-label="城市搜索结果"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="forecast-section" aria-label="每日温度">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">每日记录</p>
+            <h2 id="forecastTitle">成都最近 15 天温度</h2>
+          </div>
+          <p id="dateRange">--</p>
+        </div>
+
+        <div class="forecast-grid" id="forecastGrid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
